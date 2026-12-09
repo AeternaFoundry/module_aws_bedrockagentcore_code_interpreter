@@ -17,6 +17,9 @@ Optional:
         - vpc_config (optional, block):
             - security_groups (required)
             - subnets (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -39,6 +42,10 @@ EOT
         subnets         = set(string)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

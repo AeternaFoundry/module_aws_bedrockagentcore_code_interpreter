@@ -37,5 +37,13 @@ resource "aws_bedrockagentcore_code_interpreter" "bedrockagentcore_code_interpre
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
